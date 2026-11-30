@@ -1,8 +1,11 @@
-_Created: 30-06-2026 · Last updated: 24-09-2026_
+_Created: 30-06-2026 · Last updated: 30-11-2026_
 
 # Changelog
 
 ## [Unreleased]
+<!-- entries land in changelog_queue/ -- appended via tools/changelog_queue_consume.py, consumed by cut_release.py at release-cut (H3355); direct bullets here are hook-blocked -->
+
+## [0.2.3] - 2026-11-30
 ### Added
 - **Nightly bug hunt csl-pywork 02-11-2026:** repo-wide hunt over `v02/` drivers,
   `scripts/` changelog guards, webtc2 index builder and shells — 276 tests green,
