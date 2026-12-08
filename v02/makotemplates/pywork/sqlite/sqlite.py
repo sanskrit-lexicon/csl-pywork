@@ -73,16 +73,18 @@ def insert_batch(c,conn,tabname,rows):
   try:
    c.executemany(sql,rows)
   except sqlite3.IntegrityError:
-   seen = set()
+   # The batch is all-or-nothing: roll back the partial executemany first,
+   # else the rows it already inserted collide with any retry and the
+   # diagnostic names an innocent row (bughunt 08.12.2026 LOW-2).
+   conn.rollback()
+   seen = {}
    for i,row in enumerate(rows):
     if row[1] in seen:
-     print('Duplicate in batch: lnum=%s, key=%s, row_index=%d' % (row[1],row[0],i))
-    seen.add(row[1])
-    try:
-     c.execute(sql,row)
-    except sqlite3.IntegrityError as e2:
-     print('UNIQUE constraint failed for lnum=%s, key=%s, row_index=%d' % (row[1],row[0],i))
-     raise e2
+     print('Duplicate in batch: lnum=%s, keys=%s and %s, row_index=%d' % (
+           row[1],seen[row[1]],row[0],i))
+    else:
+     seen[row[1]] = row[0]
+   raise
   conn.commit()
 
 %if dictlo in ['abch', 'acph', 'acsj', 'nmmb']:

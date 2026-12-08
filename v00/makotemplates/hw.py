@@ -38,7 +38,7 @@ class Hwmeta(object):
   keys = set(d.keys())
   if not(self.keysneeded.issubset(keys)):
    # error
-   print("Hwmeta init error",line.encode('utf-8'))
+   print("Hwmeta init error",line)
    print("keysneeded=",self.keysneeded)
    print("keys=",keys)
    exit(1)
@@ -68,7 +68,7 @@ class Hwextra(object):
   keys = set(d.keys())
   if not(self.keysneeded.issubset(keys)):
    # error
-   print("Hwextra init error",line.encode('utf-8'))
+   print("Hwextra init error",line)
    print("keysneeded=",self.keysneeded)
    print("keys=",keys)
    exit(1)
@@ -129,7 +129,7 @@ def init_entries(filein):
    elif line.startswith('<L>'):  # error
     print('init_entries Error 1. Not expecting <L>')
     print("line # %s",idx+1)
-    print(line.encode('utf-8'))
+    print(line)
     exit(1)
    else: 
     # keep looking for <LEND>
@@ -142,7 +142,7 @@ def init_entries(filein):
    elif line.startswith('<LEND>'): # error
     print('init_entries Error 2. Not expecting <LEND>')
     print("line # %s",idx+1)
-    print(line.encode('utf-8'))
+    print(line)
     exit(1)
    else: 
     # keep looking for <L>

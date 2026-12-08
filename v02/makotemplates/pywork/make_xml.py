@@ -1383,13 +1383,18 @@ def make_xml(filein,filehw,fileout):
  out = "</%s>\n" % xmlroot
  fout.write(out)
  fout.close()
- # P4: the completed file replaces the old one atomically, only on success
- os.replace(fileout_tmp, fileout)
  if (nerr == 0):
+  # P4: the completed file replaces the old one atomically, only on success
+  os.replace(fileout_tmp, fileout)
   print("All records parsed by ET")
  else:
   print("WARNING: make_xml.py:",nerr,"records records not parsed by ET")
-  # P3: malformed records must fail the pipeline, not ship in <dict>.xml
+  # P3: malformed records must fail the pipeline, not ship in <dict>.xml.
+  # P4: keep the previous good XML - drop the partial temp file instead of
+  # replacing it (bughunt 08.12.2026 MEDIUM-1: the replace used to run even
+  # here, clobbering the last good file before the nonzero exit).
+  if os.path.exists(fileout_tmp):
+   os.remove(fileout_tmp)
   sys.exit(1)
 if __name__=="__main__":
  print('make_xml.py BEGINS !!!!!')
