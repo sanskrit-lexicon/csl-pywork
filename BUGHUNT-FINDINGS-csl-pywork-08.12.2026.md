@@ -12,6 +12,9 @@ base commit `479802f` (`origin/main`, 04-12-2026).
 
 No committed secrets, no money rows, no `stenogrammy/` path read or touched.
 
+**Follow-up (08-12-2026, same day):** MEDIUM-1 and LOW-1..3 were fixed on request after this
+report landed - see [Follow-up fixes](#follow-up-fixes-08-12-2026).
+
 ## What verified green (baseline, before the hunt)
 
 - `python3 -m pytest tests/ -q` — **276 passed** at `origin/main` `479802f`.
@@ -162,3 +165,26 @@ Report-only per the MEDIUM rule.
 Hunted the active core only: the `v02/distinctfiles/*` per-dictionary copies and `v00/distinctscripts/*`
 are vendored per-dictionary copies of the same generators, swept by ruff but not hand-read.
 Mako templates were read as templates (they are not valid Python and are not compiled).
+
+## Follow-up fixes (08-12-2026)
+
+MG asked to fix the MEDIUM and the three LOWs in the same day. Each row below is fixed and,
+where a pin is possible without CI-only dependencies, pinned failing-before/passing-after.
+
+- **MEDIUM-1** `make_xml.py`: `os.replace` now runs only when `nerr == 0`; on parse errors the
+  temp file is dropped and the previous good `<dict>.xml` stays. No unit pin (the builder needs
+  a full dictionary tree) - covered by the CI `Full make_xml build + ET parse` jobs + review.
+- **LOW-1** `v00/install.py`: `copyfile` -> `shutil.copyfile`. Pin: `ruff check --select F821
+  v00/install.py` - **before 1 error · after clean**.
+- **LOW-2** `sqlite.py::insert_batch`: the partial batch is rolled back before the diagnostic, which
+  now names the duplicate PAIR (`keys=a and b`) instead of an innocent row. Pin:
+  `tests/test_sqlite_diagnostic.py` (mako-gated; skipped in CI where mako is absent) -
+  **before failed · after passed**.
+- **LOW-3** bytes-repr prints: every `print(x.encode('utf-8'))` in the ACTIVE templates
+  (`hw.py`, `updateByLine.py`, `parseheadline.py`, `digentry.py`, v00 twins) is now `print(x)`.
+  Pins: `tests/test_parseheadline.py::test_test_output_is_text_not_bytes_repr` and
+  `tests/test_updateByLine.py::TestErrorHandling::test_error_message_is_text_not_a_bytes_repr`
+  - both **failed before · passed after**. The vendored per-dictionary copies keep the old shape
+  (same residual family as H8842).
+
+Suite after the follow-up: **284 passed**.

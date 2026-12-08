@@ -46,6 +46,6 @@ def test():
   outarr.append("")
   # send outarr to stdout
   for out in outarr:
-   print(out.encode('utf-8'))
+   print(out)
 if __name__ == "__main__":
  test()

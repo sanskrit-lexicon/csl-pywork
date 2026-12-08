@@ -162,3 +162,19 @@ class TestErrorHandling:
         out, rc = run_update(inp, chg)
         assert rc != 0
         assert out == ""
+
+    def test_error_message_is_text_not_a_bytes_repr(self):
+        # bughunt 08.12.2026 LOW-3: error paths printed out.encode('utf-8'),
+        # which on Python 3 shows b'Change old text:...' to the operator.
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            fin, fchg, fout = td / "in.txt", td / "chg.txt", td / "out.txt"
+            fin.write_text("correct text\n", encoding="utf-8")
+            fchg.write_text("1 old WRONG TEXT\n1 new anything\n", encoding="utf-8")
+            result = subprocess.run(
+                [sys.executable, str(SCRIPT), str(fin), str(fchg), str(fout)],
+                capture_output=True, text=True, encoding="utf-8",
+            )
+            assert result.returncode != 0
+            assert "Change old text:" in result.stdout
+            assert "b'" not in result.stdout

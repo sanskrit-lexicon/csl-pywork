@@ -49,7 +49,7 @@ def init(filein):
    elif line.startswith('<L>'):  # error
     print('init_entries Error 1. Not expecting <L>')
     print("line # ",idx+1)
-    print(line.encode('utf-8'))
+    print(line)
     exit(1)
    else: 
     # keep looking for <LEND>
@@ -62,7 +62,7 @@ def init(filein):
    elif line.startswith('<LEND>'): # error
     print('init_entries Error 2. Not expecting <LEND>')
     print("line # ",idx+1)
-    print(line.encode('utf-8'))
+    print(line)
     exit(1)
    else: 
     # keep looking for <L>
