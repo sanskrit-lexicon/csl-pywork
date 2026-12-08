@@ -152,3 +152,13 @@ class TestErrorHandling:
         chg = "99 old only one line\n99 new something\n"
         _, rc = run_update(inp, chg)
         assert rc != 0
+
+    def test_zero_line_number_is_refused_not_wrapped(self):
+        # bughunt 08.12.2026 HIGH-1: lnum=0 used to index recs[-1] (the LAST
+        # line), edit it silently and exit 0. It must be refused like any
+        # other out-of-range line number, with no output file written.
+        inp = "line one\nline two\nline three\n"
+        chg = "0 old line three\n0 new OVERWRITTEN\n"
+        out, rc = run_update(inp, chg)
+        assert rc != 0
+        assert out == ""
