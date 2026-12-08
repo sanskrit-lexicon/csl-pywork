@@ -12,9 +12,10 @@ import pytest
 
 # Path to the script under test
 SCRIPT = Path(__file__).parent.parent / "v02" / "makotemplates" / "pywork" / "updateByLine.py"
+V00_SCRIPT = Path(__file__).parent.parent / "v00" / "makotemplates" / "updateByLine.py"
 
 
-def run_update(input_text: str, change_text: str) -> tuple[str, int]:
+def run_update(input_text: str, change_text: str, script: Path = SCRIPT) -> tuple[str, int]:
     """Write temp files, run updateByLine.py, return (output_text, exit_code)."""
     with tempfile.TemporaryDirectory() as td:
         td = Path(td)
@@ -24,7 +25,7 @@ def run_update(input_text: str, change_text: str) -> tuple[str, int]:
         fin.write_text(input_text, encoding="utf-8")
         fchg.write_text(change_text, encoding="utf-8")
         result = subprocess.run(
-            [sys.executable, str(SCRIPT), str(fin), str(fchg), str(fout)],
+            [sys.executable, str(script), str(fin), str(fchg), str(fout)],
             capture_output=True, text=True, encoding="utf-8"
         )
         output = fout.read_text(encoding="utf-8") if fout.exists() else ""
@@ -178,3 +179,12 @@ class TestErrorHandling:
             assert result.returncode != 0
             assert "Change old text:" in result.stdout
             assert "b'" not in result.stdout
+
+
+def test_zero_line_number_is_refused_in_the_v00_template():
+    # H8842: the lnum=0 guard must hold in BOTH template trees, not just v02.
+    inp = "line one\nline two\nline three\n"
+    chg = "0 old line three\n0 new OVERWRITTEN\n"
+    out, rc = run_update(inp, chg, V00_SCRIPT)
+    assert rc != 0
+    assert out == ""
