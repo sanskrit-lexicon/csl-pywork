@@ -99,6 +99,12 @@ def update(filein,changein,fileout):
  counter = {}
  for change in changes:
   lnum = int(change.lnumstr)
+  # line numbers start at 1 (see module docstring). Refuse 0/negatives
+  # explicitly: recs[-1] would otherwise silently wrap to the LAST record
+  # and edit the wrong line with exit 0 (bughunt 08.12.2026, HIGH-1).
+  if lnum < 1:
+   print("lnum error: ",change.lnumstr)
+   exit(1)
   irec = lnum - 1 # since lnum assumed to start at 1
   try:
    oldrec = recs[irec]
