@@ -97,6 +97,11 @@ def update(filein,changein,fileout):
  counter = {}
  for change in changes:
   lnum = int(change.lnumstr)
+  # line numbers start at 1: refuse 0/negatives, else recs[-1] silently
+  # edits the LAST line and exits 0 (H8842)
+  if lnum < 1:
+   print("lnum error: ",change.lnumstr)
+   exit(1)
   irec = lnum - 1 # since lnum assumed to start at 1
   try:
    oldrec = recs[irec]

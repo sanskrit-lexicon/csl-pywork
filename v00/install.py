@@ -17,7 +17,7 @@ def copyfiles(filenames,olddir,newdir):
  for filename in filenames:
   src = '%s/%s' %(olddir,filename)
   dst = '%s/%s' %(newdir,filename)
-  copyfile(src,dst)
+  copyfiles(src,dst)
  print(len(filenames),'copied from',olddir,'to',newdir)
 
 
