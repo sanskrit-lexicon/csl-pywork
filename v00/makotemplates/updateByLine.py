@@ -84,14 +84,49 @@ def init_changein(changein ):
   print("ERROR init_changein: Expected EVEN number of lines in",changein)
   exit(1)
  return changes
+def _split_ending(line):
+ """Split one physical line into (text, terminator) without normalising."""
+ if line.endswith('\r\n'):
+  return line[:-2], '\r\n'
+ if line.endswith('\n'):
+  return line[:-1], '\n'
+ if line.endswith('\r'):
+  return line[:-1], '\r'
+ return line, ''
+
+
+def _dominant_ending(endings):
+ """Most common non-empty terminator (first seen wins ties; '\\n' if none)."""
+ counts = {}
+ order = []
+ for rec_endings in endings:
+  for ending in rec_endings:
+   if not ending:
+    continue
+   if ending not in counts:
+    order.append(ending)
+   counts[ending] = counts.get(ending, 0) + 1
+ if not counts:
+  return '\n'
+ return max(order, key=counts.__getitem__)
+
+
 def update(filein,changein,fileout):
  # determine change structure from changein file
  changes = init_changein(changein)
- # initialize input records
- with open(filein, 'r', encoding='utf-8') as f:
-  # recs is a list of lines, to accomodate 'ins' and 'del'
-  recs = [[line.rstrip('\n\r')] for line in f]
-  print(len(recs),"lines read from",filein)
+ # initialize input records. newline='' keeps every record's exact
+ # terminator: CDSL sources are byte-sensitive (CRLF and BOM must survive),
+ # and text-mode translation used to rewrite every untouched line
+ # (LF -> CRLF on Windows, CRLF -> LF elsewhere).
+ recs = []
+ endings = []
+ with open(filein, 'r', encoding='utf-8', newline='') as f:
+  for line in f:
+   text, ending = _split_ending(line)
+   recs.append([text])
+   endings.append([ending])
+ default_ending = _dominant_ending(endings)
+ print(len(recs),"lines read from",filein)
  # process change records
  # counter for each type ('new','ins','del') of change record
  counter = {}
@@ -108,6 +143,7 @@ def update(filein,changein,fileout):
   except:
    print("lnum error: ",change.lnumstr)
    exit(1)
+  oldend = endings[irec]
   # oldrec is a list of lines, typically with just 1 line.
   # We assume there is always at least 1 element in this tuple, and
   # that it's text matches the 'oldtext' of the change
@@ -132,24 +168,34 @@ def update(filein,changein,fileout):
   counter[code] = counter[code] + 1
   if code == 'new':  
    # a simple change. Make this to the last in list of oldrecs
+   end = oldend.pop()  # keep the terminator of the replaced line
    oldrec.pop()  # remove last record
    oldrec.append(change.newtext)  # insert new text at end
+   oldend.append(end)
    recs[irec] = oldrec
   elif code == 'ins':
    # insert new text onto end of oldrec
+   anchor_ending = oldend[-1]
+   if not anchor_ending:
+    # anchor was the last line without a terminator: terminate it so the
+    # inserted line can follow; the inserted line keeps the file unterminated
+    oldend[-1] = default_ending
    oldrec.append(change.newtext)
+   oldend.append(anchor_ending)
    recs[irec] = oldrec
   elif code == 'del':
    # remove text from end
    oldrec.pop()  # remove last record
+   oldend.pop()
    recs[irec] = oldrec
- # write all records to fileout
- fout = open(fileout, 'w', encoding='utf-8')
+ # write all records to fileout (newline='' writes the stored terminators
+ # verbatim instead of translating them to the platform ending)
+ fout = open(fileout, 'w', encoding='utf-8', newline='')
  nout = 0
- for rec in recs:
+ for rec, rec_endings in zip(recs, endings):
   # rec is a list of strings, possibly empty
-  for text in rec:
-   fout.write("%s\n" % text)
+  for text, ending in zip(rec, rec_endings):
+   fout.write("%s%s" % (text, ending))
    nout = nout + 1
  fout.close()
  # write summary of changes performed
