@@ -32,6 +32,21 @@ def run_update(input_text: str, change_text: str, script: Path = SCRIPT) -> tupl
         return output, result.returncode
 
 
+def run_update_bytes(input_bytes: bytes, change_text: str, script: Path = SCRIPT) -> tuple[bytes, int]:
+    """Run updateByLine.py on exact input bytes, return (output_bytes, exit_code)."""
+    with tempfile.TemporaryDirectory() as td:
+        td = Path(td)
+        fin, fchg, fout = td / "input.txt", td / "changes.txt", td / "output.txt"
+        fin.write_bytes(input_bytes)
+        fchg.write_text(change_text, encoding="utf-8")
+        result = subprocess.run(
+            [sys.executable, str(script), str(fin), str(fchg), str(fout)],
+            capture_output=True, text=True, encoding="utf-8",
+        )
+        output = fout.read_bytes() if fout.exists() else b""
+        return output, result.returncode
+
+
 class TestNewOperation:
     def test_replaces_target_line(self):
         inp = "line one\nline two\nline three\n"
@@ -188,3 +203,38 @@ def test_zero_line_number_is_refused_in_the_v00_template():
     out, rc = run_update(inp, chg, V00_SCRIPT)
     assert rc != 0
     assert out == ""
+
+
+class TestBytePreservation:
+    """Terminators are data: CRLF, BOM and a missing final newline survive."""
+
+    def test_crlf_line_endings_are_preserved(self):
+        out, rc = run_update_bytes(b"alpha\r\nbeta\r\ngamma\r\n", "2 old beta\n2 new BETA\n")
+        assert rc == 0
+        assert out == b"alpha\r\nBETA\r\ngamma\r\n"
+
+    def test_missing_final_newline_is_preserved(self):
+        out, rc = run_update_bytes(b"a\nb\nc", "1 old a\n1 new A\n")
+        assert rc == 0
+        assert out == b"A\nb\nc"
+
+    def test_inserted_line_inherits_anchor_ending(self):
+        out, rc = run_update_bytes(b"alpha\r\nbeta\r\n", "1 old alpha\n1 ins inserted\n")
+        assert rc == 0
+        assert out == b"alpha\r\ninserted\r\nbeta\r\n"
+
+    def test_insert_after_unterminated_last_line_keeps_file_unterminated(self):
+        out, rc = run_update_bytes(b"a\nb\nc", "3 old c\n3 ins AFTER-C\n")
+        assert rc == 0
+        assert out == b"a\nb\nc\nAFTER-C"
+
+    def test_bom_is_preserved(self):
+        out, rc = run_update_bytes(b"\xef\xbb\xbfalpha\r\nbeta\r\n", "2 old beta\n2 new BETA\n")
+        assert rc == 0
+        assert out == b"\xef\xbb\xbfalpha\r\nBETA\r\n"
+
+
+def test_crlf_is_preserved_in_the_v00_template():
+    out, rc = run_update_bytes(b"one\r\ntwo\r\n", "2 old two\n2 new TWO\n", V00_SCRIPT)
+    assert rc == 0
+    assert out == b"one\r\nTWO\r\n"
