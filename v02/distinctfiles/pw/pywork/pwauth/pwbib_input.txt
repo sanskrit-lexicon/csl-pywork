@@ -253,7 +253,7 @@ X067	HEM. Pr. Gr. (ed. PISCHEL)	Hem. Pr. Gr. (ed. Pischel)	[unknown literary sou
 1116	HEM. YOG.	Hem. Yog.	HEMACANDRA'S YOGAŚĀSTRA in Z. d. d. m. G. 28. Aus einem hdschr. Comm. hat WINISCH manche Berichtigung und Erklärung mir bereitwilligst zukommen lassen. 
 X045	HEM. YOGAŚ.	Hem. Yogaś.	[unknown literary source]
 1115	HEMĀDRI	Hemādri	HEMĀDRI'S CATURVARGACINTĀMAṆI in der Bibl. ind. 
-3015	HILLEBR. N.	Hillebr. N.	[unknown literary source]
+3015	HILLEBR. N.	Hillebr. N.	HILLEBRANDT'S altindisches Neu- und Vollmondsopfer.
 X255	HIOUEN-THSANG	Hiouen-Thsang	[unknown literary source]
 X152	HIRAṆYAKEŚIN	Hiraṇyakeśin	[unknown literary source]
 1119	HIT.	Hit.	HITOPADEŚA, Ausg. von SCHLEGEL und LASSEN. 
@@ -293,7 +293,7 @@ Y005	KAIYY.	Kaiyy.	[unknown literary source]
 2036	KALPAS.	Kalpas.	KALPASŪTRA, herausg. von H. JACOBI (JACOBI und KERN). 
 X018	KAMALĀKARA	Kamalākara	[unknown literary source]
 1137	KAP.	Kap.	KAPILA'S SĀṂKHYAPRAVACANA. Einen vollständigen Index hat WINDISCH ZU Verfügung gestellt. 
-X160	KAP. (BALL.)	Kap. (Ball.)	[unknown literary source]
+X160	KAP. (BALL.)	Kap. (Ball.)	The Aphorisms of the Sankhya Philosophy, of KAPILA, Allahabad 1852.
 1137a	KAP. (ed. Allah. 1852)	Kap. (ed. Allah. 1852)	KAPILA'S SĀṂKHYAPRAVACANA. [unknown literary source]
 2043	KAP. S.	Kap. S.	KAPIṢṬHALAKAṬHASAṂHITA, Hdschr. (v. SCHRÖDER). 
 1140	KARMAPR.	Karmapr.	KARMAPRADĪPA (STENZLER). Steht unter dem falschen Titel KĀTYĀYANASMṚTI im DHARMAŚĀSTRASAṂGRAHA, Vol. I, S 603-644. 
@@ -427,7 +427,7 @@ X180	Mel. asiat.	Mel. asiat.	[unknown literary source]
 1173	MĀDH. KĀLAN.	Mādh. Kālan.	MĀDHAVA'S KĀLANIRṆAYA (WEBER). 
 X244	MĀDHAVĪYADHĀT.	Mādhavīyadhāt.	[unknown literary source]
 X108	MĀDHAVĪYADHĀTUVṚTTI	Mādhavīyadhātuvṛtti	[unknown literary source]
-X235	MĀHABH.	Māhabh.	[unknown literary source]
+X235	MĀHABH.	Māhabh.	MAHĀBHĀṢYA, lith. in Benares.
 1180	MĀLATĪM.	Mālatīm.	MĀLATĪMĀDHAVA, nach zwei Ausgaben, Calcutta 1830 und Bombay 1876. 
 X157a	MĀLATĪM. (ed. Bomb.)	Mālatīm. (ed. Bomb.)	[unknown literary source]
 X157	MĀLATĪM. ed. Bomb.	Mālatīm. ed. Bomb.	[unknown literary source]
@@ -704,7 +704,7 @@ X267	VĀGBHAṬA	Vāgbhaṭa	[unknown literary source]
 1280	VĀMANA	Vāmana	VĀMANA'S KĀVYĀLAṂKĀRAVṚTTI, Ausg. von CAPELLER. 
 1287	VĀS.	Vās.	VĀSANTIKĀ, Hdschr. (CAPELLER). 
 1288	VĀSAV.	Vāsav.	VĀSAVADATTĀ in der Bibl. ind. 
-X194	VĀSIṢṬHA	Vāsiṣṭha	[unknown literary source]
+X194	VĀSIṢṬHA	Vāsiṣṭha	VASIṢṬHA nach der Ausgabe von FüHRER, Bombay 1883.
 2062	VĀSTUV.	Vāstuv.	VIŚVAKARMA'S VĀSTUVIDYĀ, Hdschr (KERN). 
 1278	VĀYU-P.	Vāyu-P.	VĀYUPURĀṆA, nach Citaten in andern Werken. 
 X260	VĀḌI.	Vāḍi.	[unknown literary source]
@@ -813,7 +813,7 @@ X237b	ŚĀK. (Kāśm.)	Śāk. (Kāśm.)	[unknown literary source]
 1058	ŚĀRṄG. PADDH.	Śārṅg. Paddh.	ŚĀRṄGADHARA'S PADDHATI, Hdschr. im Asiatischen Museum der Kais. Ak. d. Ww. in St. petersbug. 
 1059a	ŚĀRṄG. S.	Śārṅg. S.	[unknown literary source]
 1059	ŚĀRṄG. SAṂH.	Śārṅg. Saṃh.	ŚĀRṄGADHARA'S SAṂHITĀ, Bombay 1853 (ROTH). 
-Y011	ŚĀŚVATA	Śāśvata	[unknown literary source]
+Y011	ŚĀŚVATA	Śāśvata	ŚĀŚVATA'S ANEKĀRTHASAMUCCAYA, herausgegeben von THEODOR ZACHARIAE.
 X006	ŚĀṄKH.	Śāṅkh.	[unknown literary source]
 1054	ŚĀṄKH. BR.	Śāṅkh. Br.	ŚĀṄKHĀYANA'S BRĀHMAṆA (WEBER). 
 1056	ŚĀṄKH. GṚHY.	Śāṅkh. Gṛhy.	ŚĀṄKHĀYANA'S GṚHYASŪTRA, herausg. von OLDENBERG in Ind. St. 15. 
