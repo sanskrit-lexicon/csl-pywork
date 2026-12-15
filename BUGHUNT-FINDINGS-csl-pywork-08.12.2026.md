@@ -8,7 +8,7 @@ base commit `479802f` (`origin/main`, 04-12-2026).
 ## Verdict
 
 **2 HIGH (both fixed in this run, each pinned failing-before/passing-after) · 1 MEDIUM (report-only) ·
-3 LOW (report-only) · 1 class-level residual → handoff [H8842](https://github.com/gasyoun/Uprava/blob/main/handoffs/H8842-DeepSeek_csl-pywork_updateByLine-lnum-zero-class-sweep_08.12.26.md).**
+3 LOW (report-only) · 1 class-level residual → handoff [H8842](https://github.com/gasyoun/Uprava/blob/main/handoffs/archive/H8842-DeepSeek_csl-pywork_updateByLine-lnum-zero-class-sweep_08.12.26.md).**
 
 No committed secrets, no money rows, no `stenogrammy/` path read or touched.
 
