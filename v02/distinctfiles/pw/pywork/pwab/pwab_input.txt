@@ -304,3 +304,15 @@ z. B.	<id>z. B.</id> <disp>zum Beispiel - for example</disp>
 Zahladv.	<id>Zahladv.</id> <disp>Zahlenadverb - number adverb</disp>
 ved.	<id>ved.</id> <disp>Vedic</disp>  lang tag
 Prākrit	<id>Prākrit</id> <disp>Prākrit language</disp>  lang tag
+a. a. O.	<id>a. a. O.</id> <disp>am angeführten Ort - in the place cited (op. cit.)</disp> CHECKED ported from pwgab_input.txt L1 (pwg <N>390</N>) H9092 12/17/2026
+Aufl.	<id>Aufl.</id> <disp>Auflage - edition / printing</disp> CHECKED ported from pwgab_input.txt L75 (pwg <N>59</N>) H9092 12/17/2026
+Bedd.	<id>Bedd.</id> <disp>Bedeutungen - meanings</disp> CHECKED ported from pwgab_input.txt L94 (pwg <N>189</N>) H9092 12/17/2026
+Corrigg.	<id>Corrigg.</id> <disp>Corrigenda - corrections (Latin pl.)</disp> CHECKED ported from pwgab_input.txt L182 (pwg <N>77</N>) H9092 12/17/2026
+demonstrat.	<id>demonstrat.</id> <disp>Demonstrativ - demonstrative</disp> <INFER/> authored, no pwg row; sibling of PW rows Demonstr./demonstr. L75-76 H9092 12/17/2026
+folg.	<id>folg.</id> <disp>folgend - following</disp> CHECKED ported from pwgab_input.txt L310 (pwg <N>264</N>) H9092 12/17/2026
+log.	<id>log.</id> <disp>logisch - logical</disp> UNCHECKED ported from pwgab_input.txt L436 (pwg <N>2</N>) H9092 12/17/2026
+rel.	<id>rel.</id> <disp>relativ - relative</disp> CHECKED ported from pwgab_input.txt L623 (pwg <N>44</N>) H9092 12/17/2026
+u. d.	<id>u. d.</id> <disp>und der/die/das - and the (ambiguous — see local list)</disp> <INFER/> UNCHECKED ported from pwgab_input.txt L683 (pwg <N>162</N>) H9092 12/17/2026
+uberh.	<id>uberh.</id> <disp>überhaupt (older sp.) - in general (older spelling)</disp> CHECKED ported from pwgab_input.txt L685 (pwg <N>1</N>) H9092 12/17/2026
+Unterschrr.	<id>Unterschrr.</id> <disp>Unterschriften - captions, signatures</disp> CHECKED ported from pwgab_input.txt L705 (pwg <N>144</N>) H9092 12/17/2026
+vergl.	<id>vergl.</id> <disp>vergleiche - compare</disp> CHECKED ported from pwgab_input.txt L730 (pwg <N>5</N>) H9092 12/17/2026
