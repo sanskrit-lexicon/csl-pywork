@@ -537,6 +537,15 @@ def parse_print_changes(x):
                     parts = change_part.split('->')
                     old = parts[0]
                     new = '->'.join(parts[1:])
+                    if old.startswith('{') and old.count('{') == old.count('}') + 1:
+                        # {{{697,8->679,8||...}}} corrects the number in the
+                        # reference {697,8}: the outer braces belong to both
+                        # readings, {697,8} and {679,8}.
+                        if meta_part is None:
+                            new = new[:-1]
+                        else:
+                            meta_part = meta_part[:-1]
+                        old, new = ['{%s}' % s if s else '' for s in (old[1:], new)]
                     if old == '' and new != '':
                         chg_type = 'add'
                     elif old != '' and new == '':
