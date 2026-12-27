@@ -1,0 +1,1 @@
+- **GRA corrections inside a verse reference:** `parse_print_changes` in `make_xml.py` now puts the braces of the reference around both the old and the new number. Before, one brace stayed open: `Bf`, `Sri`, `mahAyia`, `mahAyya`, `praBu` and `vfD` showed no entry, and 11 more showed a stray brace and an unlinked number. New `tests/test_print_changes.py`.
