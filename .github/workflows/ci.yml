@@ -15,6 +15,22 @@ permissions:
   contents: read
 
 jobs:
+  case-collisions:
+    name: No case-colliding paths
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Fail if two tracked paths differ only in letter case
+        # On Windows and macOS such a pair is one file on disk, so the two
+        # tracked copies silently diverge (#74).
+        run: |
+          dup=$(git ls-files | sort -f | uniq -di)
+          if [ -n "$dup" ]; then
+            echo "::error::paths that differ only in letter case:"
+            echo "$dup"
+            exit 1
+          fi
+
   lint-python:
     name: Lint Python scripts
     runs-on: ubuntu-latest
