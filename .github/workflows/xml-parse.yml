@@ -67,7 +67,10 @@ jobs:
         # G1 (H3631): green path is asserted across a matrix beyond mci —
         # mci (default form), abch (kosha construct_xmlstring_2 form), and
         # gst/ae/cae as further standard-form dictionaries.
-        dict: [mci, abch, gst, ae, cae, acc]
+        # H9311: pe (#98 — pe.dtd declared 'pe' twice, xmllint exit 4) and armh
+        # (#99 — missing from generate_ab_bib_ls.sh DICT_LIST) each stopped
+        # generate_dict.sh; both are built here so that class fails in CI.
+        dict: [mci, abch, gst, ae, cae, acc, pe, armh]
     steps:
       - name: Checkout csl-pywork
         uses: actions/checkout@v7.0.1
